@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROBOHOLIC 2K26</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020408;
+    --bg2: #050d14;
+    --panel: #071523;
+    --border: #0ff;
+    --neon: #00ffff;
+    --neon2: #ff2d78;
+    --neon3: #ffe600;
+    --gold: #ffd700;
+    --silver: #c0c0c0;
+    --bronze: #cd7f32;
+    --text: #e0f7fa;
+    --muted: #5a8a9f;
+    --glow: 0 0 10px var(--neon), 0 0 20px var(--neon), 0 0 40px var(--neon);
+    --glow2: 0 0 10px var(--neon2), 0 0 20px var(--neon2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,255,255,.015) 2px,
+      rgba(0,255,255,.015) 4px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,255,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper { position: relative; z-index: 1; }
+
+  header {
+    text-align: center;
+    padding: 48px 20px 32px;
+    position: relative;
+  }
+
+  .event-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--neon2);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    animation: blink 2s step-end infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 900;
+    letter-spacing: 4px;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--neon) 0%, var(--neon2) 50%, var(--neon3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(0,255,255,.5));
+    animation: titlePulse 3s ease-in-out infinite;
+  }
+
+  @keyframes titlePulse {
+    0%,100% { filter: drop-shadow(0 0 30px rgba(0,255,255,.5)); }
+    50%      { filter: drop-shadow(0 0 60px rgba(0,255,255,.9)); }
+  }
+
+  .subtitle {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(.9rem, 2vw, 1.2rem);
+    letter-spacing: 8px;
+    color: var(--muted);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .header-line {
+    width: 80%;
+    max-width: 600px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+    margin: 20px auto 0;
+    box-shadow: var(--glow);
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--neon);
+    text-shadow: var(--glow);
+  }
+
+  .stat-label {
+    font-size: .75rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 24px;
+    padding: 0 24px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+  }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: .75rem;
+    letter-spacing: 5px;
+    color: var(--neon);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--neon), transparent);
+    opacity: .4;
+  }
+
+  .teams-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .teams-grid { grid-template-columns: 1fr; }
+  }
+
+  .team-card {
+    background: var(--panel);
+    border: 1px solid rgba(0,255,255,.15);
+    border-left: 3px solid var(--neon);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+    cursor: default;
+  }
+
+  .team-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--neon);
+    box-shadow: 0 0 20px rgba(0,255,255,.2), inset 0 0 20px rgba(0,255,255,.03);
+  }
+
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(0,255,255,.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .team-rank {
+    position: absolute;
+    top: 12px; right: 14px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    opacity: .08;
+  }
+
+  .team-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    border: 2px solid rgba(0,255,255,.3);
+    background: rgba(0,255,255,.05);
+  }
+
+  .team-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--neon);
+    margin-bottom: 4px;
+  }
+
+  .team-members {
+    font-size: .8rem;
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .team-tag {
+    display: inline-block;
+    font-size: .65rem;
+    letter-spacing: 2px;
+    padding: 2px 8px;
+    border: 1px solid rgba(255,45,120,.4);
+    color: var(--neon2);
+    text-transform: uppercase;
+    font-family: 'Share Tech Mono', monospace;
+    margin-bottom: 14px;
+  }
+
+  .team-score-display {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .score-val {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--neon3);
+    text-shadow: 0 0 10px rgba(255,230,0,.5);
+  }
+
+  .score-pts {
+    font-size: .7rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .scoreboard-panel {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+  }
+
+  .leaderboard {
+    background: var(--panel);
+    border: 1px solid rgba(0,255,255,.15);
+    padding: 20px;
+  }
+
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(0,255,255,.06);
+    transition: background .2s;
+  }
+
+  .lb-row:last-child { border-bottom: none; }
+  .lb-row:hover { background: rgba(0,255,255,.04); }
+
+  .lb-pos {
+    font-family: 'Orbitron', sans-serif;
+    font-size: .75rem;
+    font-weight: 700;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .pos-1 { color: var(--gold);   text-shadow: 0 0 10px rgba(255,215,0,.6); }
+  .pos-2 { color: var(--silver); text-shadow: 0 0 10px rgba(192,192,192,.4); }
+  .pos-3 { color: var(--bronze); text-shadow: 0 0 10px rgba(205,127,50,.4); }
+  .pos-4, .pos-5, .pos-6 { color: var(--muted); }
+
+  .lb-icon { font-size: 1.2rem; flex-shrink: 0; }
+
+  .lb-info { flex: 1; min-width: 0; }
+
+  .lb-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lb-sub {
+    font-size: .65rem;
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .lb-score {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--neon3);
+    flex-shrink: 0;
+  }
+
+  .lb-bar-wrap {
+    width: 100%;
+    height: 3px;
+    background: rgba(255,255,255,.05);
+    margin-top: 6px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .lb-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon), var(--neon2));
+    border-radius: 2px;
+    transition: width .6s ease;
+  }
+
+  .input-panel {
+    background: var(--panel);
+    border: 1px solid rgba(255,45,120,.2);
+    padding: 20px;
+    margin-top: 16px;
+  }
+
+  .input-panel .section-title { color: var(--neon2); }
+  .input-panel .section-title::after { background: linear-gradient(90deg, var(--neon2), transparent); }
+
+  .input-group {
+    margin-bottom: 14px;
+  }
+
+  label {
+    display: block;
+    font-size: .7rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  select, input[type="number"] {
+    width: 100%;
+    background: rgba(0,0,0,.5);
+    border: 1px solid rgba(0,255,255,.2);
+    color: var(--text);
+    padding: 10px 12px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: .95rem;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+
+  }
+
+  select:focus, input[type="number"]:focus {
+    border-color: var(--neon);
+    box-shadow: 0 0 0 2px rgba(0,255,255,.1);
+  }
+
+  select option { background: #071523; }
+
+  .btn-group { display: flex; gap: 8px; }
+
+  .btn {
+    flex: 1;
+    padding: 11px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+  }
+
+  .btn-add {
+    background: linear-gradient(135deg, rgba(0,255,255,.15), rgba(0,255,255,.05));
+    border: 1px solid rgba(0,255,255,.4);
+    color: var(--neon);
+  }
+
+  .btn-add:hover {
+    background: rgba(0,255,255,.2);
+    box-shadow: var(--glow);
+    transform: translateY(-1px);
+  }
+
+  .btn-sub {
+    background: linear-gradient(135deg, rgba(255,45,120,.15), rgba(255,45,120,.05));
+    border: 1px solid rgba(255,45,120,.4);
+    color: var(--neon2);
+  }
+
+  .btn-sub:hover {
+    background: rgba(255,45,120,.2);
+    box-shadow: var(--glow2);
+    transform: translateY(-1px);
+  }
+
+  .btn-reset {
+    width: 100%;
+    margin-top: 8px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.1);
+    color: var(--muted);
+    padding: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .btn-reset:hover { border-color: rgba(255,230,0,.3); color: var(--neon3); }
+
+  .toast {
+    position: fixed;
+    bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--panel);
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: .8rem;
+    letter-spacing: 2px;
+    padding: 12px 28px;
+    box-shadow: var(--glow);
+    z-index: 1000;
+    transition: transform .3s ease;
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: 3px;
+    color: rgba(90,138,159,.4);
+    border-top: 1px solid rgba(0,255,255,.06);
+    position: relative; z-index: 1;
+  }
+
+  .corner-tl, .corner-br {
+    position: fixed;
+    width: 60px; height: 60px;
+    pointer-events: none;
+    z-index: 998;
+  }
+
+  .corner-tl {
+    top: 0; left: 0;
+    border-top: 2px solid rgba(0,255,255,.3);
+    border-left: 2px solid rgba(0,255,255,.3);
+  }
+
+  .corner-br {
+    bottom: 0; right: 0;
+    border-bottom: 2px solid rgba(0,255,255,.3);
+    border-right: 2px solid rgba(0,255,255,.3);
+  }
+
+  .medal { font-size: 1.1rem; }
+</style>
+</head>
+<body>
+
+<div class="corner-tl"></div>
+<div class="corner-br"></div>
+
+<div class="wrapper">
+
+  <header>
+    <div class="event-tag">▶ ANNUAL ROBOTICS CHAMPIONSHIP · 2026</div>
+    <h1>ROBOHOLIC 2K26</h1>
+    <div class="subtitle">Battle of the Machines</div>
+    <div class="header-line"></div>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" id="totalTeams">6</div>
+      <div class="stat-label">Teams</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="totalPoints">0</div>
+      <div class="stat-label">Total Points</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="leadTeam">—</div>
+      <div class="stat-label">Leader</div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div>
+      <div class="section-title">◈ Teams</div>
+      <div class="teams-grid" id="teamsGrid"></div>
+    </div>
+
+    <div class="scoreboard-panel">
+
+      <div class="section-title">◈ Leaderboard</div>
+      <div class="leaderboard" id="leaderboard"></div>
+
+      <div class="input-panel">
+        <div class="section-title">◈ Score Input</div>
+
+        <div class="input-group">
+          <label>Select Team</label>
+          <select id="teamSelect"></select>
+        </div>
+
+        <div class="input-group">
+          <label>Points</label>
+          <input type="number" id="pointsInput" value="10" min="1" max="999" placeholder="Enter points">
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-add" onclick="updateScore(1)">▲ Add</button>
+          <button class="btn btn-sub" onclick="updateScore(-1)">▼ Deduct</button>
+        </div>
+
+        <button class="btn-reset" onclick="resetAll()">⟳ Reset All Scores</button>
+      </div>
+<div class="btn-group">
+  <button class="btn btn-add" onclick="updateScore(1)">▲ Add</button>
+  <button class="btn btn-sub" onclick="updateScore(-1)">▼ Deduct</button>
+</div>
+
+<button class="btn btn-add" style="width:100%; margin-top:8px;" onclick="manualSave()">💾 Save Data</button>
+    </div>
+  </div>
+
+  <footer>ROBOHOLIC 2K26 · DEPT. OF ROBOTICS & AUTOMATION · ALL SYSTEMS GO</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr -->
+<script>
+
+// ✅ Load saved scores or default
+let scores = JSON.parse(localStorage.getItem("roboScores")) || [0,0,0,0,0,0];
+
+// ✅ Save function
+function saveScores() {
+  localStorage.setItem("roboScores", JSON.stringify(scores));
+}
+
+// ✅ Manual save
+function manualSave() {
+  saveScores();
+  showToast('💾 Data saved successfully');
+}
+
+const TEAMS = [
+  { id: 0, name: "MEGATRON", icon: "🤖", members: ["Member 1","Member 2","Member 3"], specialty: "Combat Bots" },
+  { id: 1, name: "CYBER KNIGHTS", icon: "⚔️", members: ["Member 1","Member 2","Member 3"], specialty: "Line Following" },
+  { id: 2, name: "CYCLON", icon: "🌀", members: ["Member 1","Member 2","Member 3"], specialty: "Micro Robotics" },
+  { id: 3, name: "CRYPTO KNIGHTS", icon: "🛡️", members: ["Member 1","Member 2","Member 3"], specialty: "Maze Solver" },
+  { id: 4, name: "VOLTAGE VIPERS", icon: "⚡", members: ["Member 1","Member 2","Member 3"], specialty: "AI Navigation" },
+  { id: 5, name: "ROBO WRAGLERS", icon: "🦾", members: ["Member 1","Member 2","Member 3"], specialty: "Sumo Bot" },
+];
+
+const medals = ["🥇","🥈","🥉","4","5","6"];
+const medalClass = ["pos-1","pos-2","pos-3","pos-4","pos-5","pos-6"];
+
+function getRanked() {
+  return [...TEAMS].map((t,i)=>({...t, score:scores[i]}))
+    .sort((a,b)=>b.score-a.score || a.id-b.id);
+}
+
+function renderCards() {
+  document.getElementById('teamsGrid').innerHTML = TEAMS.map(t=>`
+    <div class="team-card">
+      <div class="team-avatar">${t.icon}</div>
+      <div class="team-name">${t.name}</div>
+      <div class="team-tag">${t.specialty}</div>
+      <div class="team-members">${t.members.join(' · ')}</div>
+      <div class="team-score-display">
+        <span class="score-val" id="score-${t.id}">${scores[t.id]}</span>
+        <span class="score-pts">pts</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderLeaderboard() {
+  const ranked = getRanked();
+  const max = Math.max(...scores.map(s => Math.abs(s)), 1); // ✅ works with negatives
+
+  document.getElementById('leaderboard').innerHTML = ranked.map((t,i)=>`
+    <div class="lb-row">
+      <div class="lb-pos ${medalClass[i]}">${medals[i]}</div>
+      <div class="lb-icon">${t.icon}</div>
+      <div class="lb-info">
+        <div class="lb-name">${t.name}</div>
+        <div class="lb-sub">${t.specialty}</div>
+        <div class="lb-bar-wrap">
+          <div class="lb-bar" style="width:${(Math.abs(t.score)/max)*100}%"></div>
+        </div>
+      </div>
+      <div class="lb-score" style="color:${t.score < 0 ? '#ff4d4d' : 'var(--neon3)'}">
+        ${t.score}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderSelect() {
+  document.getElementById('teamSelect').innerHTML =
+    TEAMS.map(t=>`<option value="${t.id}">${t.icon} ${t.name}</option>`).join('');
+}
+
+function updateStats() {
+  const total = scores.reduce((a,b)=>a+b,0);
+  document.getElementById('totalPoints').textContent = total;
+
+  const ranked = getRanked();
+  document.getElementById('leadTeam').textContent =
+    ranked[0].score !== 0 ? ranked[0].name : '—';
+}
+
+// ✅ Updated for negative scores
+function updateScore(sign) {
+  const id = parseInt(document.getElementById('teamSelect').value);
+  const pts = parseInt(document.getElementById('pointsInput').value) || 0;
+
+  if (pts === 0) {
+    showToast('⚠ Enter valid points');
+    return;
+  }
+
+  scores[id] = scores[id] + sign * pts; // ✅ allow negative
+
+  document.getElementById(`score-${id}`).textContent = scores[id];
+
+  renderLeaderboard();
+  updateStats();
+  saveScores(); // ✅ auto save
+
+  showToast(`${sign>0?'▲':'▼'} ${pts} pts → ${TEAMS[id].name}`);
+}
+
+// ✅ Reset + save
+function resetAll() {
+  scores = [0,0,0,0,0,0];
+  saveScores();
+
+  renderCards();
+  renderLeaderboard();
+  updateStats();
+
+  showToast('⟳ All scores reset');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+// ✅ Init (loads saved data)
+renderCards();
+renderLeaderboard();
+renderSelect();
+updateStats();
+
+</script>
+
+
+</body>
+</html>
